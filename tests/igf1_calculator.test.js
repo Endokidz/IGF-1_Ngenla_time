@@ -59,14 +59,16 @@ async function calc(page, { hours, unit, value }) {
   if (!rendered) { await browser.close(); console.log(`\n${passes} passed, ${failures} failed`); process.exit(1); }
   check("reference table shows all 14 intervals", (await page.locator("table tbody tr").count()) === 14);
 
-  console.log("Hours input bounds match the calculation (> 0 and < 168, decimals allowed)");
+  console.log("Hours input bounds match the calculation (at least 1 completed hour, < 168, decimals allowed)");
   const hoursAttrs = await page.$eval("#hours", (el) => ({ min: el.min, max: el.max, step: el.step }));
-  check("hours field: min=0, max=168, step=any", hoursAttrs.min === "0" && hoursAttrs.max === "168" && hoursAttrs.step === "any",
+  check("hours field: min=1, max=168, step=any", hoursAttrs.min === "1" && hoursAttrs.max === "168" && hoursAttrs.step === "any",
         JSON.stringify(hoursAttrs));
-  for (const v of ["0.5", "12.5", "167.9"]) {
+  for (const v of ["1.5", "12.5", "167.9"]) {
     await page.fill("#hours", v);
     check(`hours field accepts ${v} without a browser validity error`, await page.$eval("#hours", (el) => el.validity.valid));
   }
+  await page.fill("#hours", "0.5");
+  check("hours field marks 0.5 as below its minimum", !(await page.$eval("#hours", (el) => el.validity.valid)));
 
   console.log("Hours mode: adjustment table applied");
   // [input, adjusted value shown, adjustment factor shown (null = not checked), reason]
@@ -74,7 +76,8 @@ async function calc(page, { hours, unit, value }) {
     [{ hours: 100, unit: "sds", value: -1.5 }, "-1.50 SDS", null, "Day 4 window: no adjustment"],
     [{ hours: 6, unit: "sds", value: -1 }, "0.80 SDS", null, ">0-12 h: +1.8"],
     [{ hours: 12, unit: "sds", value: 0 }, "1.80 SDS", null, "12 h belongs to >0-12 h"],
-    [{ hours: 12.1, unit: "sds", value: 0 }, "0.70 SDS", null, "12.1 h belongs to >12-24 h"],
+    [{ hours: 12.1, unit: "sds", value: 0 }, "1.80 SDS", null, "12.1 h = 12 completed hours: >0-12 h"],
+    [{ hours: 13, unit: "sds", value: 0 }, "0.70 SDS", null, "13 completed hours: >12-24 h"],
     [{ hours: 50, unit: "ngml", value: 150 }, "120.00 ng/mL", null, ">48-60 h: x0.8"],
     [{ hours: 30, unit: "ngml", value: 200 }, "200.00 ng/mL", null, ">24-36 h: x1.0"],
     [{ hours: 160, unit: "sds", value: -2 }, "-0.40 SDS", null, ">156-<168 h: +1.6"],
@@ -82,8 +85,11 @@ async function calc(page, { hours, unit, value }) {
     [{ hours: 10, unit: "ngml", value: 150 }, "300.00 ng/mL", "× 2", ">0-12 h: x2.0"],
     [{ hours: 30, unit: "sds", value: -1.0 }, "-1.10 SDS", "-0.1", ">24-36 h: -0.1"],
     [{ hours: 12, unit: "ngml", value: 100 }, "200.00 ng/mL", "× 2", "12 h is the upper edge of >0-12 h"],
-    [{ hours: 12.5, unit: "ngml", value: 100 }, "130.00 ng/mL", "× 1.3", "12.5 h belongs to >12-24 h"],
-    [{ hours: 0.5, unit: "ngml", value: 100 }, "200.00 ng/mL", "× 2", "sub-hour interval is accepted"],
+    [{ hours: 12.5, unit: "ngml", value: 100 }, "200.00 ng/mL", "× 2", "12.5 h = 12 completed hours: >0-12 h"],
+    [{ hours: 12.99, unit: "ngml", value: 100 }, "200.00 ng/mL", "× 2", "12.99 h = 12 completed hours: >0-12 h"],
+    [{ hours: 24.5, unit: "ngml", value: 100 }, "130.00 ng/mL", "× 1.3", "24.5 h = 24 completed hours: >12-24 h"],
+    [{ hours: 96.5, unit: "ngml", value: 100 }, "90.00 ng/mL", "× 0.9", "96.5 h = 96 completed hours: >84-96 h"],
+    [{ hours: 167.9, unit: "ngml", value: 100 }, "190.00 ng/mL", "× 1.9", "167.9 h = 167 completed hours: >156-<168 h"],
   ];
   for (const [inp, want, wantFactor, why] of cases) {
     const r = await calc(page, inp);
@@ -94,10 +100,18 @@ async function calc(page, { hours, unit, value }) {
   let r = await calc(page, { hours: 100, unit: "sds", value: -1.5 });
   check("Day-4 note shown at 100 h", /optimal 96-108 hour range/.test(r.text || ""));
   r = await calc(page, { hours: 12.5, unit: "ngml", value: 100 });
-  check("12.5 h is shown as completed hours (12 hours) with the interval actually used (>12 - 24 hours)",
-        r.hours === "12 hours" && r.interval === ">12 - 24 hours" && r.factor === "× 1.3", `${r.hours} / ${r.interval} / ${r.factor}`);
+  check("12.5 h is shown as 12 hours and uses the interval for 12 completed hours (>0 - 12 hours, × 2)",
+        r.hours === "12 hours" && r.interval === ">0 - 12 hours" && r.factor === "× 2", `${r.hours} / ${r.interval} / ${r.factor}`);
+  r = await calc(page, { hours: 96.5, unit: "ngml", value: 100 });
+  check("Day-4 note not shown at 96.5 h (96 completed hours is in >84 - 96)", !/optimal 96-108 hour range/.test(r.text || ""));
   r = await calc(page, { hours: 1.5, unit: "ngml", value: 100 });
   check("1.5 h is shown as 1 hour (singular)", r.hours === "1 hour", r.hours);
+  r = await calc(page, { hours: 0.5, unit: "ngml", value: 100 });
+  check("0.5 h rejected (less than 1 completed hour)", /At least 1 completed hour/.test(r.err || ""), r.err || "no error");
+  r = await calc(page, { hours: 0.99, unit: "ngml", value: 100 });
+  check("0.99 h rejected (less than 1 completed hour)", /At least 1 completed hour/.test(r.err || ""), r.err || "no error");
+  r = await calc(page, { hours: 1, unit: "ngml", value: 100 });
+  check("1 h accepted: >0 - 12 hours, × 2", r.interval === ">0 - 12 hours" && r.factor === "× 2", r.err || `${r.interval} / ${r.factor}`);
   r = await calc(page, { hours: 168, unit: "sds", value: 0 });
   check("168 h rejected", /between 0 and 168 hours/.test(r.err || ""));
   r = await calc(page, { hours: 0, unit: "sds", value: 0 });
@@ -132,8 +146,16 @@ async function calc(page, { hours, unit, value }) {
     await p.click("text=Calculate");
     const h1258 = { hours: await p.locator("[data-k=hours]").innerText(), interval: await p.locator("[data-k=interval]").innerText(),
                     factor: await p.locator("[data-k=factor]").innerText() };
-    check(`${tz}: 12 h 58 min is shown as 12 hours; interval >12 - 24 hours (+0.7)`,
-          h1258.hours === "12 hours" && h1258.interval === ">12 - 24 hours" && h1258.factor === "+0.7", JSON.stringify(h1258));
+    check(`${tz}: 12 h 58 min is 12 completed hours; interval >0 - 12 hours (+1.8)`,
+          h1258.hours === "12 hours" && h1258.interval === ">0 - 12 hours" && h1258.factor === "+1.8", JSON.stringify(h1258));
+    await p.fill("#measurement-time", "21:00");
+    await p.click("text=Calculate");
+    check(`${tz}: 13 h 00 min is 13 completed hours; interval >12 - 24 hours (+0.7)`,
+          (await p.locator("[data-k=interval]").innerText()) === ">12 - 24 hours" && (await p.locator("[data-k=factor]").innerText()) === "+0.7");
+    await p.fill("#measurement-time", "08:40");
+    await p.click("text=Calculate");
+    check(`${tz}: 40 min after injection is rejected (less than 1 completed hour)`,
+          /At least 1 completed hour/.test(await p.locator("[role=alert]").count() ? await p.locator("[role=alert]").innerText() : ""));
     await p.fill("#measurement-time", "07:00");
     await p.click("text=Calculate");
     check(`${tz}: measurement before injection is rejected`, /must be after injection/.test(await p.locator("[role=alert]").innerText()));
@@ -173,10 +195,13 @@ async function calc(page, { hours, unit, value }) {
   check("Jerusalem across DST start: 26 Mar 09:30 -> 30 Mar 10:00 = 95.5 h -> shown 95 h, >84 - 96, ×0.9 (clock hours: 96.5 h, ×1.0)",
         d.hours === "95 hours" && d.interval === ">84 - 96 hours" && d.factor === "× 0.9", `${d.hours} / ${d.interval} / ${d.factor}`);
   // US DST began Sun 8 Mar 2026. The original new Date('YYYY-MM-DD') parser read 8 Mar as 7 Mar west of UTC,
-  // pulling the DST change out of the interval: 95.5 h (×0.9) instead of 96.5 h (×1.0).
+  // pulling the DST change out of the interval, so it got elapsed time 1 h short.
+  d = await dst("America/Los_Angeles", ["2026-03-08", "10:00"], ["2026-03-12", "11:00"]);
+  check("Los Angeles, injection on DST-start day: 8 Mar 10:00 -> 12 Mar 11:00 = 97 h, >96 - 108, ×1 (original parser: 96 h, ×0.9)",
+        d.hours === "97 hours" && d.interval === ">96 - 108 hours" && d.factor === "× 1", `${d.hours} / ${d.interval} / ${d.factor}`);
   d = await dst("America/Los_Angeles", ["2026-03-08", "10:30"], ["2026-03-12", "11:00"]);
-  check("Los Angeles, injection on DST-start day: 8 Mar 10:30 -> 12 Mar 11:00 = 96.5 h -> shown 96 h, >96 - 108, ×1 (original parser: 95.5 h, ×0.9)",
-        d.hours === "96 hours" && d.interval === ">96 - 108 hours" && d.factor === "× 1", `${d.hours} / ${d.interval} / ${d.factor}`);
+  check("Los Angeles, injection on DST-start day: 8 Mar 10:30 -> 12 Mar 11:00 = 96.5 h = 96 completed hours, >84 - 96, ×0.9",
+        d.hours === "96 hours" && d.interval === ">84 - 96 hours" && d.factor === "× 0.9", `${d.hours} / ${d.interval} / ${d.factor}`);
   check("DST cases: no script errors", dstErrors.length === 0, dstErrors.join(" | "));
 
   console.log("Phone width");
