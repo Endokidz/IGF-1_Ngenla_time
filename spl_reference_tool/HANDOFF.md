@@ -36,6 +36,10 @@
    - rebuild with `python3 common/build.py`.
 4. **P2 and P3** wait on Avril, Chen and Mancini.
 
+**Tests.** Run `node --test spl_reference_tool/tests/age_switch.test.js` after any change to `app/template.html`. It guards the neonate-to-15-year age switch (reported 2026-11-19, fixed in 9cd648e) and needs only Node. `SPL_APP=<file>` runs it against another build, such as the published page.
+
+**Source gap (found 2026-11-29).** The published artifact is newer than this branch: version 2026-11-22, with pubic-hair stage, testis volume, population and preterm inputs. That source was never pushed here, so `app/template.html` on this branch is behind the live page. Before the next rebuild, recover the live HTML (Artifact `read`) and commit its template, or the next republish will silently roll the page back.
+
 **After each batch:**
 
 1. Rebuild the model and the app.
