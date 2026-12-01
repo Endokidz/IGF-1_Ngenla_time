@@ -13,13 +13,12 @@
 | Group | Items |
 |---|---|
 | Tier 1 | Schonfeld 1942 pp. 760-777 (only p. 759 was received) |
-| Tier 1b | **Cinaz 2011**, *Acta Paediatr* (doi 10.1111/j.1651-2227.2011.02386.x): 1,278 healthy prepubertal Turkish boys from 4 centres, 2008-2009, with SPL by age. Only second-hand quotes are held, and they are excluded. Two overlap checks before pooling: Camurdan 2007 (co-author Çamurdan, Ankara 0-5 y) and Soydan 2012 (same academy, but pubertal ages). If it has a newborn group, that also goes to P1. |
 | Tier 2 | Boas 2006 (16382001); Saleh 2018 (30411390); Tomova 2015 (25781529), to be checked for overlap with Tomova 2010; Romano-Riquer 2007 (17439530); Feldman 1975 (1113226) |
 | Addendum | 24145175; 21682766; 38761403; 28082769. Titles are unknown: no addendum section exists in DOWNLOAD_LIST.md. |
 | Figures | Wang 2018 Fig 1; Bhat 2015 Fig 3; Puri 2017 Fig 4a; Jaiswal 2019 Fig 1 |
 | Manuscripts | Avril 2023 (36724045) for P2; Chen 2015 (25894960) for P2; Mancini 2021 (34283215) for P3 |
 
-**Already received; do not re-extract.** Soydan 2012, Tomova 2010, Gabrich 2007, Ishii 2014, De Win 2026, Fok 2005, and Schonfeld p. 759. Uploads are matched by md5: repeat uploads of Ishii and Fok were byte-identical.
+**Already received; do not re-extract.** Cinaz 2011, Soydan 2012, Tomova 2010, Gabrich 2007, Ishii 2014, De Win 2026, Fok 2005, and Schonfeld p. 759. Uploads are matched by md5: repeat uploads of Ishii and Fok were byte-identical.
 
 **Open tasks, in order:**
 
@@ -109,6 +108,21 @@ This file lets a fresh session pick up the work from where it stopped.
 - Sample: selected, non-obese, healthy military-school applicants.
 - The abstract-only rows (labelled "13-15 y") stay excluded.
 - **Model now:** 91 rows from 25 studies, n = 20,220, tau_log = 0.136. k_local at 12-15 y is now 4.
+
+## Batch 4 (2026-12-01): Cinaz 2011, *Acta Paediatr* (doi 10.1111/j.1651-2227.2011.02386.x)
+
+- **Source.** Fetched from the author's Gmail; the PDF is kept in scratch only.
+- **Table 1** gives 12 age rows, from 0-3 days to 10.1-11 y, n = 1,420.
+  - The abstract's 1,278 = 1,420 minus the 142 newborns.
+- **Technique:** a spatula compresses the fat through the ramus pubis; the penis is fully stretched; single investigator, mean of 2 readings.
+- **Newborn row (0-3 d, n = 142, 3.64 ± 0.36)** is added to P1 `term_extraction.csv` and excluded from the tool's age file.
+  - P1 pooled mean: 3.19 → 3.21 cm.
+  - P1 −2.5 SD threshold: 2.25 → 2.27 cm.
+  - The P1 manuscript text is still stale.
+- **Flagged, not pooled:** the 9.1-10 and 10.1-11 y rows. The sample is prepubertal only (testis volume ≥4 mL excluded), which truncates the upper tail at those ages.
+- **Overlap.** Separate from Camurdan 2007: that is an earlier Ankara cohort, which Cinaz discusses as a different study.
+- The second-hand Bhat 2015 quotes stay excluded (label rule "as quoted by").
+- **Model now:** 101 rows from 27 studies, n = 21,342, tau_log = 0.139. k_local at 2-7 y is now 5-6.
 
 ## Next task: add the papers the user supplies
 
