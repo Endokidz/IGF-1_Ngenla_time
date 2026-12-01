@@ -1,6 +1,6 @@
 # Handoff: SPL reference tool
 
-## START HERE (fresh session, last updated 2026-11-22, session 4b)
+## START HERE (fresh session, last updated 2026-12-01: branches consolidated, Cinaz 2011 live)
 
 **P6, the meta-analysis and calculator paper, now has its own agent: `.claude/agents/spl-meta-analysis.md`.** Its project folder is `spl_manuscripts/P6_SPL_reference_meta_calculator/`. Hand it anything about P6, screening, or which studies are pooled.
 
@@ -10,16 +10,11 @@
 
 **Decision register.** Every exclude, flag or scale decision lives in `data/decision_log.csv`, reconstructed retroactively from git history on 2026-11-22 (53 entries). `data/tool_curation.csv` must match it: `code/check_decisions.py` runs inside `build_model.py`, and the build fails on any mismatch. Screening decisions are in `data/screening_log.csv` (age search, 710 records; the Tanner and newborn searches are not yet transcribed).
 
-> **WARNING (2026-12-01): the live artifact is AHEAD of this branch's app.**
-> - **What happened.** Another session published a redesigned calculator on 2026-11-22. It has genital, pubic-hair and testis-volume stage references, plus population and preterm inputs (`stage_model` and `population_model` in `model.json`).
-> - **Where it is.** Its template and model are recovered on branch `claude/project-thread-l0c8ek` (commit f57f6ef). Its model-building code was never pushed.
-> - **Do NOT publish `app/index.html` from this branch.** It would roll the live page back to the old single-Tanner version.
-> - **Status of Cinaz 2011.** It is extracted and committed here (data, curation and P1), but it is **not yet live**.
-> - **Next step, pending the author's go-ahead:**
->   1. Merge `claude/project-thread-l0c8ek` into this branch.
->   2. Extend `build_model.py` so it emits `stage_model` and `population_model` matching the recovered `model.json`.
->   3. Verify the rebuild reproduces the 2026-11-22 output on the old data.
->   4. Rebuild with Cinaz, run `tests/age_switch.test.js`, then publish.
+**Branches consolidated (2026-12-01).** This branch (`ccr-9c847be6-w5ygtk`) now holds everything. It merges:
+- `claude/practical-gates-xugwcz`: the 2026-11-22 pipeline (stage and population model, decision register, Wang/Bhat/Puri, tests, P6 plan);
+- `claude/project-thread-l0c8ek`: the age-switch regression test.
+
+On the old data, `build_model.py` reproduces the 2026-11-22 live `model.json` exactly. Cinaz 2011 is live (artifact version 10). Work only on this branch; the other two are now redundant.
 
 **Decisions confirmed by the author (do not reopen):**
 
@@ -59,16 +54,12 @@
    - rebuild with `python3 common/build.py`.
 4. **P2 and P3** wait on Avril, Chen and Mancini.
 
-**Tests.** Run `node --test spl_reference_tool/tests/age_switch.test.js` after any change to `app/template.html`. It guards the neonate-to-15-year age switch (reported 2026-11-19, fixed in 9cd648e) and needs only Node. `SPL_APP=<file>` runs it against another build, such as the published page.
-
-**Live source recovered (2026-11-29).** `app/template.html` and `app/model.json` now hold the published 2026-11-22 version (pubic-hair stage, testis volume, population and preterm inputs). `python3 code/build_app.py` rebuilds the published page byte for byte.
-
-**Do NOT run `code/build_model.py` yet.** The branch copy predates 2026-11-22: it writes no `stage_model` or `population_model`, so its output would break the current template. The 2026-11-22 model-building code was never pushed. Recover or rewrite it before the next data batch.
+**Tests.** Run `node tests/app.test.js` (43 checks) and `node --test tests/age_switch.test.js` after any change. It guards the neonate-to-15-year age switch (reported 2026-11-19, fixed in 9cd648e) and needs only Node. `SPL_APP=<file>` runs it against another build, such as the published page.
 
 **After each batch:**
 
 1. Rebuild the model and the app.
-2. Run `node tests/app.test.js`. Every check must pass (41 checks). `build_model.py` has already checked the decision register.
+2. Run `node tests/app.test.js` and `node --test tests/age_switch.test.js`. Every check must pass (43 + 3). `build_model.py` has already checked the decision register.
 3. Check `figures/pooled_curve.png` and `k_local`.
 4. Read the artifact, then republish it with `url`.
 5. Update this file.
@@ -139,7 +130,7 @@ This file lets a fresh session pick up the work from where it stopped.
 - The abstract-only rows (labelled "13-15 y") stay excluded.
 - **Model now:** 91 rows from 25 studies, n = 20,220, tau_log = 0.136. k_local at 12-15 y is now 4.
 
-## Batch 4 (2026-12-01): Cinaz 2011, *Acta Paediatr* (doi 10.1111/j.1651-2227.2011.02386.x)
+## Batch 5 (2026-12-01): Cinaz 2011, *Acta Paediatr* (doi 10.1111/j.1651-2227.2011.02386.x)
 
 - **Source.** Fetched from the author's Gmail; the PDF is kept in scratch only.
 - **Table 1** gives 12 age rows, from 0-3 days to 10.1-11 y, n = 1,420.
@@ -153,6 +144,9 @@ This file lets a fresh session pick up the work from where it stopped.
 - **Overlap.** Separate from Camurdan 2007: that is an earlier Ankara cohort, which Cinaz discusses as a different study.
 - The second-hand Bhat 2015 quotes stay excluded (label rule "as quoted by").
 - **Model now:** 101 rows from 27 studies, n = 21,342, tau_log = 0.139. k_local at 2-7 y is now 5-6.
+- **Register:** D057-D060 are logged as AI-proposed, pending the author's review; D007 is superseded.
+- PMID 21682766 has been added to the rows.
+- **Line endings.** Python's csv writer emits CRLF. When rewriting a data CSV, pass `lineterminator="\n"` (or match the file's existing convention) to avoid whole-file diffs.
 
 ## Next task: add the papers the user supplies
 
