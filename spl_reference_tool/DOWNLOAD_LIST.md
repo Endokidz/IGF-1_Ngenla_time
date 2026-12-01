@@ -18,6 +18,10 @@ The list covers the infancy-to-adolescence (Tanner) search and the newborn searc
 | 4 | **Schonfeld WA, Beebe GW. 1942.** Normal growth and variation in the male genitalia from birth to maturity. *J Urol* 48:759-77. Not indexed in PubMed; available from the J Urol archive or a library. | The historic 0-25-year standard that many clinics still use. The calculator should show it as a named reference so clinicians can see how it compares. | The table of mean and SD by age |
 | 5 | **Gunter W et al. 2026.** Longitudinal genital growth curves in adolescents and Doppler-based varicocele risk stratification. *BJU Int.* [doi:10.1111/bju.70532](https://doi.org/10.1111/bju.70532) | Prospective **longitudinal** SPL in 407 healthy Belgian controls aged 10.5-18 years, by Tanner pubic-hair stage (1,352 assessments). | The SPL-by-stage table or growth-curve figure for controls, and supplementary tables |
 
+**Added 2026-12-01.** **Cinaz P et al. 2011.** Penile anthropometry of normal prepubertal boys in Turkey. *Acta Paediatr*. [doi:10.1111/j.1651-2227.2011.02386.x](https://doi.org/10.1111/j.1651-2227.2011.02386.x).
+- **Why it matters:** 1,278 healthy prepubertal boys from 4 Turkish centres, measured by a single investigator, each measurement taken twice. It strengthens mid-childhood. Only second-hand quotes are held now.
+- **What I need:** the SPL table by age group (including any newborn group) and the methods section.
+
 ## Tier 2: strengthens specific ages or populations
 
 | # | Paper | Why it matters | What I need from it |

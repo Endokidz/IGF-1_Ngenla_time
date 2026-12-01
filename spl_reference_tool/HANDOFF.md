@@ -13,6 +13,7 @@
 | Group | Items |
 |---|---|
 | Tier 1 | Schonfeld 1942 pp. 760-777 (only p. 759 was received) |
+| Tier 1b | **Cinaz 2011**, *Acta Paediatr* (doi 10.1111/j.1651-2227.2011.02386.x): 1,278 healthy prepubertal Turkish boys from 4 centres, 2008-2009, with SPL by age. Only second-hand quotes are held, and they are excluded. Two overlap checks before pooling: Camurdan 2007 (co-author Çamurdan, Ankara 0-5 y) and Soydan 2012 (same academy, but pubertal ages). If it has a newborn group, that also goes to P1. |
 | Tier 2 | Boas 2006 (16382001); Saleh 2018 (30411390); Tomova 2015 (25781529), to be checked for overlap with Tomova 2010; Romano-Riquer 2007 (17439530); Feldman 1975 (1113226) |
 | Addendum | 24145175; 21682766; 38761403; 28082769. Titles are unknown: no addendum section exists in DOWNLOAD_LIST.md. |
 | Figures | Wang 2018 Fig 1; Bhat 2015 Fig 3; Puri 2017 Fig 4a; Jaiswal 2019 Fig 1 |
