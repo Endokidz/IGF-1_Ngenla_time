@@ -2,6 +2,17 @@
 
 ## START HERE (fresh session, last updated 2026-11-18 at the end of session 3)
 
+> **WARNING (2026-12-01): the live artifact is AHEAD of this branch's app.**
+> - **What happened.** Another session published a redesigned calculator on 2026-11-22. It has genital, pubic-hair and testis-volume stage references, plus population and preterm inputs (`stage_model` and `population_model` in `model.json`).
+> - **Where it is.** Its template and model are recovered on branch `claude/project-thread-l0c8ek` (commit f57f6ef). Its model-building code was never pushed.
+> - **Do NOT publish `app/index.html` from this branch.** It would roll the live page back to the old single-Tanner version.
+> - **Status of Cinaz 2011.** It is extracted and committed here (data, curation and P1), but it is **not yet live**.
+> - **Next step, pending the author's go-ahead:**
+>   1. Merge `claude/project-thread-l0c8ek` into this branch.
+>   2. Extend `build_model.py` so it emits `stage_model` and `population_model` matching the recovered `model.json`.
+>   3. Verify the rebuild reproduces the 2026-11-22 output on the old data.
+>   4. Rebuild with Cinaz, run `tests/age_switch.test.js`, then publish.
+
 **Decisions confirmed by the author (do not reopen):**
 
 1. **Tomova 2010 is not pooled.** The fat pad was not depressed. It stays visible in the per-study table.
