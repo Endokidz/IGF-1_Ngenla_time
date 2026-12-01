@@ -47,6 +47,12 @@
    - rebuild with `python3 common/build.py`.
 4. **P2 and P3** wait on Avril, Chen and Mancini.
 
+**Tests.** Run `node --test spl_reference_tool/tests/age_switch.test.js` after any change to `app/template.html`. It guards the neonate-to-15-year age switch (reported 2026-11-19, fixed in 9cd648e) and needs only Node. `SPL_APP=<file>` runs it against another build, such as the published page.
+
+**Live source recovered (2026-11-29).** `app/template.html` and `app/model.json` now hold the published 2026-11-22 version (pubic-hair stage, testis volume, population and preterm inputs). `python3 code/build_app.py` rebuilds the published page byte for byte.
+
+**Do NOT run `code/build_model.py` yet.** The branch copy predates 2026-11-22: it writes no `stage_model` or `population_model`, so its output would break the current template. The 2026-11-22 model-building code was never pushed. Recover or rewrite it before the next data batch.
+
 **After each batch:**
 
 1. Rebuild the model and the app.
