@@ -14,7 +14,7 @@ Every other branch was merged and then deleted on 2026-12-02. **Do not create ne
 ## Threads (Claude sessions)
 
 - **SPL: one working thread only.** It is titled "SPL — single working thread (daily bits)". Use it for daily bits, new papers and any SPL question.
-- **IGF-1 calculator:** the thread "IGF-1 calculator (PR #4 waiting for merge)".
+- **IGF-1 calculator:** nothing pending (PR #4 merged 2026-12-02). Reopen the thread "IGF-1 calculator (PR #4 waiting for merge)" only for new IGF-1 work.
 - **Grokbot** supervises; see `spl_manuscripts/HANDOVER_GROKBOT.md`.
 
 ## Waiting on the PI (in order)
@@ -22,7 +22,7 @@ Every other branch was merged and then deleted on 2026-12-02. **Do not create ne
 1. **Approve or change the 4 Cinaz 2011 decisions** (D057–D060 in `spl_reference_tool/data/decision_log.csv`). Do it in the SPL thread.
 2. **Recruit the resident and a methodologist co-author** (bits PI-06 and PI-07).
 3. **Say "today's bit" once a day** in the SPL thread. The first bit is PI-01 (15 min).
-4. **IGF-1 PR #4:** merge it when ready. It is unrelated to SPL.
+4. ~~IGF-1 PR #4~~: merged on 2026-12-02 (completed-hours rule is now live).
 
 ## Meta-analysis paper (P6)
 
