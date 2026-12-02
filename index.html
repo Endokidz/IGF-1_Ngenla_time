@@ -94,6 +94,7 @@ const IGF1Calculator = () => {
 
       if (hours > lowerHours && hours <= upperHours) {
         return {
+          interval: adjustment.interval,
           sdsAdjustment: adjustment.sdsAdjustment,
           ngmlMultiplier: adjustment.ngmlMultiplier
         };
@@ -129,7 +130,17 @@ const IGF1Calculator = () => {
         hours = calculateHoursBetween(injDate, measDate);
       }
 
-      const { sdsAdjustment, ngmlMultiplier } = getAdjustmentFactors(hours);
+      if (hours <= 0 || hours >= 168) {
+        throw new Error('Time interval must be between 0 and 168 hours');
+      }
+      // The adjustment interval follows completed hours (owner's decision): 12 h 58 min counts as
+      // 12 h and falls in >0 - 12 hours. Less than 1 completed hour falls below the >0 floor.
+      const completedHours = Math.floor(hours);
+      if (completedHours < 1) {
+        throw new Error('At least 1 completed hour since injection is needed');
+      }
+
+      const { interval, sdsAdjustment, ngmlMultiplier } = getAdjustmentFactors(completedHours);
 
       const measuredVal = parseFloat(measuredValue);
       if (isNaN(measuredVal)) {
@@ -150,8 +161,9 @@ const IGF1Calculator = () => {
       setResult({
         measuredValue: measuredVal,
         adjustedValue: adjustedValue.toFixed(2),
-        hours: hours.toFixed(1),
-        hoursNum: hours,
+        // Completed hours (12 h 58 min -> 12): both the value shown and the value used for the interval.
+        hours: completedHours,
+        interval,
         unit: measurementUnit === 'ngml' ? 'ng/mL' : 'SDS',
         adjustmentFactor: measurementUnit === 'ngml' ?
           `× ${ngmlMultiplier}` :
@@ -229,9 +241,10 @@ const IGF1Calculator = () => {
             className="w-full p-2 border rounded-md"
             value={hoursSinceInjection}
             onChange={(e) => setHoursSinceInjection(e.target.value)}
-            placeholder="Enter hours (1-168)"
+            placeholder="Enter hours (at least 1, less than 168)"
             min="1"
             max="168"
+            step="any"
           />
         </div>
       ) : (
@@ -372,7 +385,10 @@ const IGF1Calculator = () => {
           <h2 className="text-lg font-semibold text-green-800 mb-2">Results</h2>
           <div className="grid grid-cols-2 gap-2">
             <div className="text-gray-600">Time after injection:</div>
-            <div className="font-medium" data-k="hours">{result.hours} hours</div>
+            <div className="font-medium" data-k="hours">{result.hours} {result.hours === 1 ? 'hour' : 'hours'}</div>
+
+            <div className="text-gray-600">Adjustment interval:</div>
+            <div className="font-medium" data-k="interval">{result.interval}</div>
 
             <div className="text-gray-600">Measured IGF-1:</div>
             <div className="font-medium">{result.measuredValue} {result.unit}</div>
@@ -384,7 +400,7 @@ const IGF1Calculator = () => {
             <div className="font-bold text-green-700" data-k="adjusted">{result.adjustedValue} {result.unit}</div>
           </div>
 
-          {result.hoursNum > 96 && result.hoursNum <= 108 && (
+          {result.hours > 96 && result.hours <= 108 && (
             <div className="mt-3 text-sm text-blue-600">
               Note: This measurement is within the optimal 96-108 hour range (Day 4 sampling).
             </div>
