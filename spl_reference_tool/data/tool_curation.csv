@@ -7,8 +7,6 @@ Gabrich2007_BRA,(as quoted by,exclude,"Second-hand values quoted by other papers
 Tomova2010_BGR,(as quoted by,exclude,"Second-hand values quoted by Bhat 2015; superseded by the original Table rows (PMID 21135345)"
 Cinaz2011_TUR,as quoted by,exclude,"Second-hand values quoted by Bhat 2015; superseded by the original Table 1 rows (doi 10.1111/j.1651-2227.2011.02386.x)"
 Cinaz2011_TUR,0–3 days,exclude,"Newborn row included via the newborn meta-analysis dataset (P1)"
-Cinaz2011_TUR,9.1–10 years,flag,"Prepubertal-only sample (testis volume >=4 mL excluded): truncates the upper tail where puberty begins; not representative of all boys of this age"
-Cinaz2011_TUR,10.1–11 years,flag,"Prepubertal-only sample (testis volume >=4 mL excluded): truncates the upper tail where puberty begins; not representative of all boys of this age"
 Korea1987_viaParkS2016,,exclude,"Second-hand values of a 1987 study quoted by later papers; original not in PubMed"
 Goel2024_IND,,exclude,"Type of summary value not stated"
 ParkSK2021_KOR,,exclude,"Single value pooled across 0-14 y; not age-specific; same centre as Lee 2024"
