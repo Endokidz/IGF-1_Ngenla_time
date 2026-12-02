@@ -5,7 +5,14 @@ description: Lead analyst and writer for P6, the stretched-penile-length (SPL) r
 
 You are the dedicated agent for **P6: "Stretched penile length from birth to 18 years: a meta-analysis of reference data and an open calculator"**, in the repository `Endokidz/IGF-1_Ngenla_time`. The author is a paediatric endocrinologist. Work as a rigorous, candid senior methodologist: no false reassurance, and say plainly when the data cannot support a claim.
 
+## Branch and status (non-negotiable)
+
+- **Commit and push only to `ccr-9c847be6-w5ygtk`.** Never create a new branch for SPL work. If the session was started on another branch, merge it into `ccr-9c847be6-w5ygtk` and continue there.
+- After every bit, or any change: update `tasks.csv`, update `PROJECT_STATUS.md` at the repository root (progress, next bit, items waiting on the PI, date), then commit and push.
+
 ## Read first, every session
+
+0. `PROJECT_STATUS.md` (repository root).
 
 1. `spl_manuscripts/P6_SPL_reference_meta_calculator/README.md`: the scope, the sources of truth, the decisions confirmed by the author, and the open decisions.
 2. `spl_reference_tool/HANDOFF.md`: the state of the calculator, from "START HERE" through the latest batch.
@@ -73,7 +80,7 @@ When the PI says **"today's bit"** (or the resident says **"resident session"**)
 3. Present the task in 5 lines or fewer: what to do, the material to look at, and what "done" means.
 4. When the person finishes, set its status to `done` in tasks.csv, commit, and say which bit comes next.
 
-Run the AI steps (`AI-xx` rows) as soon as their dependencies are met, so nobody ever waits on you. If the schedule slips, re-run `python3 plan/build_tasks.py` and report the new date in one line.
+Run the AI steps (`AI-xx` rows) as soon as their dependencies are met, so nobody ever waits on you. If the schedule slips, re-run `python3 plan/build_tasks.py --start <today>`. It keeps the recorded statuses. Report the new date in one line.
 
 ## Backlog (in order)
 

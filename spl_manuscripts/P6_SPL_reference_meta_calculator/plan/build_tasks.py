@@ -101,8 +101,14 @@ add(f"PI-{k}", "7 Submit", "PI", 15, "Final read and SUBMIT", "Read abstract and
 WAITS = {"PI-15": ("PI-14", 3), "WAIT-COAUTH": (send, 14), "PI-36": None}
 
 
-def simulate(pi_per_day, res_per_weekday, start=dt.date(2026, 11, 23), ai_lag=1):
-    done, day = {}, 0
+START = dt.date(2026, 11, 23)
+STATUS = {}                                          # id -> status recorded in an existing tasks.csv (never overwritten)
+
+
+def simulate(pi_per_day, res_per_weekday, start=None, ai_lag=1):
+    start = start or START
+    done = {k: -1 for k, v in STATUS.items() if v == "done"}
+    day = 0
     tasks = {t["id"]: t for t in T}
     wait_done = lambda w: (WAITS[w][0] in done and day >= done[WAITS[w][0]] + WAITS[w][1])
     def ready(t):
@@ -129,18 +135,27 @@ def simulate(pi_per_day, res_per_weekday, start=dt.date(2026, 11, 23), ai_lag=1)
 
 
 if __name__ == "__main__":
-    with open(os.path.join(HERE, "tasks.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(T[0]) + ["status"]); w.writeheader()
-        for t in T: w.writerow({**t, "status": "todo"})
+    import sys
+    if "--start" in sys.argv:
+        START = dt.date.fromisoformat(sys.argv[sys.argv.index("--start") + 1])
+    path = os.path.join(HERE, "tasks.csv")
+    if os.path.exists(path):                          # keep the progress already recorded
+        STATUS.update({r["id"]: r["status"] for r in csv.DictReader(open(path, newline=""))})
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(T[0]) + ["status"], lineterminator="\n"); w.writeheader()
+        for t in T: w.writerow({**t, "status": STATUS.get(t["id"], "todo")})
+    print(f"start {START}; already done: {sum(v == 'done' for v in STATUS.values())}")
     n = {o: sum(1 for t in T if t["owner"] == o) for o in ("PI", "Resident", "AI")}
     print(f"bits: PI {n['PI']} (~{sum(t['minutes'] for t in T if t['owner']=='PI')/60:.1f} h), resident {n['Resident']} h, AI steps {n['AI']}")
     simulate(1, 1)                                    # base scenario -> planned date per task for the supervisor
     with open(os.path.join(HERE, "schedule.csv"), "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["id", "owner", "phase", "title", "planned_date_base"])
+        w = csv.writer(f, lineterminator="\n"); w.writerow(["id", "owner", "phase", "title", "planned_date_base"])
         for t in sorted(T, key=lambda t: simulate.last[t["id"]]):
-            w.writerow([t["id"], t["owner"], t["phase"], t["title"], simulate.last[t["id"]].isoformat()])
+            d = simulate.last[t["id"]]
+            w.writerow([t["id"], t["owner"], t["phase"], t["title"], "done" if d < START else d.isoformat()])
     ph = {}
     for t in T: ph[t["phase"]] = max(ph.get(t["phase"], simulate.last[t["id"]]), simulate.last[t["id"]])
+    simulate.milestones = ph
     print("milestones (base):", "; ".join(f"{k} done {v:%d %b %Y}" for k, v in sorted(ph.items())))
     for lab, p, r in [("base: PI 1 bit/day, resident 1 h/weekday", 1, 1), ("PI 2 bits/day, resident 1 h/weekday", 2, 1),
                       ("PI 1 bit/day, resident 2 h/weekday", 1, 2), ("PI 2 bits/day, resident 2 h/weekday", 2, 2)]:

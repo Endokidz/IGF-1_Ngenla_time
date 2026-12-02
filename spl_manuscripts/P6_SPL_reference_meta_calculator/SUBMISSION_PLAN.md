@@ -107,16 +107,16 @@ The full list, with dependencies, is `plan/tasks.csv` (rebuild and re-simulate w
 
 ## 4. How long
 
-These figures come from a simulation of the actual task dependencies, starting 23 Nov 2026.
+These figures come from a simulation of the actual task dependencies, re-baselined to start 3 Dec 2026 because nothing was done from 22 Nov to 2 Dec.
 
 | Pace | Days to submission | Date |
 |---|---|---|
-| PI 1 bit/day, resident 1 h per weekday (**base**) | **128** | ~31 Mar 2027 |
-| PI 2 bits/day, resident 1 h per weekday | 107 | ~10 Mar 2027 |
-| PI 1 bit/day, resident 2 h per weekday | 104 | ~7 Mar 2027 |
-| PI 2 bits/day, resident 2 h per weekday | 83 | ~14 Feb 2027 |
+| PI 1 bit/day, resident 1 h per weekday (**base**) | **125** | ~7 Apr 2027 |
+| PI 2 bits/day, resident 1 h per weekday | 111 | ~24 Mar 2027 |
+| PI 1 bit/day, resident 2 h per weekday | 104 | ~17 Mar 2027 |
+| PI 2 bits/day, resident 2 h per weekday | 83 | ~24 Feb 2027 |
 
-Add about 25% for holidays and slow replies, which makes the realistic base case about 160 days (early May 2027). The full-text phase is the longest, and it is the resident's work.
+Add about 25% for holidays and slow replies, which makes the realistic base case about 155 days (mid-May 2027). The full-text phase is the longest, and it is the resident's work.
 
 **Not included in these figures:** an external validation of the calculator on your clinic's own measurements. It is the strongest single boost to acceptance, but it needs Helsinki committee approval (usually 1–3 months). Either start the application now, in parallel, or make it the follow-up paper.
 

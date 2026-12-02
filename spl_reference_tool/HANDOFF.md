@@ -1,6 +1,8 @@
 # Handoff: SPL reference tool
 
-## START HERE (fresh session, last updated 2026-12-01: branches consolidated, Cinaz 2011 live)
+## START HERE (fresh session, last updated 2026-12-02: branches deleted, single SPL thread)
+
+**Read `PROJECT_STATUS.md` (repository root) first.** All SPL work lives on this branch only, and the merged branches were deleted on 2026-12-02.
 
 **P6, the meta-analysis and calculator paper, now has its own agent: `.claude/agents/spl-meta-analysis.md`.** Its project folder is `spl_manuscripts/P6_SPL_reference_meta_calculator/`. Hand it anything about P6, screening, or which studies are pooled.
 

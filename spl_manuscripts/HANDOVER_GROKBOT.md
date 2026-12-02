@@ -7,8 +7,9 @@
 ## Where everything lives
 
 - **Repository:** `Endokidz/IGF-1_Ngenla_time` (public).
-- **Branch:** all SPL work is on `claude/practical-gates-xugwcz`, draft PR #2, stacked on PR #1. **`main` holds only the live IGF-1 calculator**, so never read SPL files from `main`.
-- **Raw file base URL:** `https://raw.githubusercontent.com/Endokidz/IGF-1_Ngenla_time/claude/practical-gates-xugwcz/`. If PR #2 is later merged, use the target branch instead.
+- **Branch:** all SPL work is on **`ccr-9c847be6-w5ygtk`** (draft PR #1). The other branches were merged and deleted on 2026-12-02. **`main` holds only the live IGF-1 calculator**, so never read SPL files from `main`.
+- **Raw file base URL:** `https://raw.githubusercontent.com/Endokidz/IGF-1_Ngenla_time/ccr-9c847be6-w5ygtk/`
+- **Start every check with `PROJECT_STATUS.md`** at that base URL: it is the one-page status the Claude agent keeps current.
 
 | What you need | Path (append to the base URL) |
 |---|---|
@@ -18,27 +19,28 @@
 | What is still missing in P1–P5 | `spl_manuscripts/REVIEW_2026-11-22.md` |
 | Decisions the author has confirmed | `spl_reference_tool/HANDOFF.md` (section "Decisions confirmed by the author") |
 
-## Status on 2026-11-22
+## Status on 2026-12-02 (re-baselined: nothing had been done 22 Nov – 2 Dec)
 
 ```yaml
-pi_pace: "PI 10-15 min/day ('today's bit'); resident 1 h/weekday ('resident session'); no PI time today (22 Nov)"
+pi_pace: "PI 10-15 min/day ('today's bit' in the single SPL thread); resident 1 h/weekday ('resident session')"
 manuscripts:
   P6_meta_analysis_calculator:
-    status: ACTIVE (plan ready, work starts 23 Nov 2026)
+    status: ACTIVE (plan re-baselined; work starts 3 Dec 2026; 0/132 tasks done on 2 Dec)
     type: original article (meta-analysis + calculator); counts as original under TAU rules only if published as such
     journal_tentative: "JAMA Pediatrics (Original Investigation) > Lancet Child Adolesc Health > Human Reproduction > J Pediatr; quartiles to be verified in JCR (bit PI-08)"
-    submission_target_base: 2027-03-31   # realistic with slippage: early May 2027
+    submission_target_base: 2027-04-07   # realistic with slippage: mid-May 2027
     milestones_base:
-      team_and_decisions: 2026-12-02
-      protocol_registered_OSF: 2026-12-07
-      search_done: 2026-12-16
-      screening_done: 2027-01-01
-      full_text_extraction_appraisal_done: 2027-02-13
-      analysis_done: 2027-02-19
-      writing_done: 2027-03-09
-      submitted: 2027-03-30
+      team_and_decisions: 2026-12-12
+      protocol_registered_OSF: 2026-12-16
+      search_done: 2026-12-24
+      screening_done: 2027-01-08
+      full_text_extraction_appraisal_done: 2027-02-20
+      analysis_done: 2027-02-26
+      writing_done: 2027-03-16
+      submitted: 2027-04-06
     next_PI_bits: [PI-01 roles, PI-02 rule M1, PI-03 M2/M5/M6, PI-04 M7/M8, PI-05 screening criteria]
     blocking_people: [recruit resident (PI-06), recruit methodologist co-author (PI-07)]
+    pending_decision: "approve the 4 Cinaz 2011 decisions D057-D060 (decision_log.csv)"
     open_PI_decision: "apply now to the Helsinki committee for an external-validation cohort? (biggest boost to acceptance; not in the timeline)"
   P1_newborn_meta:
     status: DRAFT, blocked
@@ -59,8 +61,9 @@ manuscripts:
   all_P1_to_P5: ["authors/declarations missing", "AI disclosure", "registration or 'unregistered' statement", "journal choice"]
 tools:
   IGF1_Ngenla_calculator: "LIVE and fixed (main, GitHub Pages); nothing to supervise"
-  SPL_zscore_calculator: "private preview, version 9; updates come with data batches"
-papers_requested_from_PI (PMIDs, most useful first): [6618890, 30411390, 38761403, 21682766, 16382001, 1113226, 17439530, 24621243]
+  SPL_zscore_calculator: "private preview, version 10 (Cinaz 2011 added: 27 studies, n = 21,342); updates come with data batches"
+  IGF1_calculator_PR4: "open, passes checks, awaiting the PI's merge (completed-hours binning, DST, input bounds)"
+papers_requested_from_PI (PMIDs, most useful first): [6618890, 30411390, 38761403, 16382001, 1113226, 17439530, 24621243]   # 21682766 Cinaz received 1 Dec
 competitor: "Negri et al. BJU Int 2026, PMID 42289270, doi 10.1111/bju.70356 (prepubertal only; claims 16-26% decline); its 55-study list still needs to be obtained via the TAU library"
 ```
 
@@ -83,7 +86,7 @@ competitor: "Negri et al. BJU Int 2026, PMID 42289270, doi 10.1111/bju.70356 (pr
 
 **Escalate immediately** when:
 
-- the resident or methodologist has not been recruited by **2 Dec 2026**;
+- the resident or methodologist has not been recruited by **12 Dec 2026** (re-baselined);
 - the AI-calibration gate fails (bit PI-16);
 - the journal checks (PI-08, PI-08b) contradict the plan;
 - a co-author's review is more than 7 days late.
