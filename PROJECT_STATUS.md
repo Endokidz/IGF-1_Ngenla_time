@@ -1,12 +1,12 @@
 # Project status: the one page to check
 
-*Kept current by the `spl-meta-analysis` agent after every bit. Last updated 2026-12-02 (branch clean-up).*
+*Kept current by the `spl-meta-analysis` agent after every bit. Last updated 2026-12-02 (Cinaz decisions applied).*
 
 ## Where things live (only two places)
 
 | Project | Branch | Live version |
 |---|---|---|
-| **SPL**: the calculator, the P1–P6 manuscripts and the meta-analysis | **`ccr-9c847be6-w5ygtk`** (draft PR #1; **never merge into main**) | Private preview: https://claude.ai/artifact/1LzawkWzmcg7g5YQSLHdRo (version 10, 27 studies, n = 21,342) |
+| **SPL**: the calculator, the P1–P6 manuscripts and the meta-analysis | **`ccr-9c847be6-w5ygtk`** (draft PR #1; **never merge into main**) | Private preview: https://claude.ai/artifact/1LzawkWzmcg7g5YQSLHdRo (version 11, 27 studies, 103 age rows, n = 21,640) |
 | **IGF-1 Ngenla calculator** | `main` | https://endokidz.github.io/IGF-1_Ngenla_time/ |
 
 Every other branch was merged and then deleted on 2026-12-02. **Do not create new branches for SPL.** All SPL work is committed to `ccr-9c847be6-w5ygtk`.
@@ -19,7 +19,7 @@ Every other branch was merged and then deleted on 2026-12-02. **Do not create ne
 
 ## Waiting on the PI (in order)
 
-1. **Approve or change the 4 Cinaz 2011 decisions** (D057–D060 in `spl_reference_tool/data/decision_log.csv`). Do it in the SPL thread.
+1. ~~Cinaz 2011 decisions~~: done 2026-12-02. D057–D058 approved; 9–11 y pooled (D061); Cinaz added as the prepubertal (testis <4 mL) reference (D062); Soydan's n = 5 class-1 row is shown, not pooled (D063).
 2. **Recruit the resident and a methodologist co-author** (bits PI-06 and PI-07).
 3. **Say "today's bit" once a day** in the SPL thread. The first bit is PI-01 (15 min).
 4. ~~IGF-1 PR #4~~: merged on 2026-12-02 (completed-hours rule is now live).
