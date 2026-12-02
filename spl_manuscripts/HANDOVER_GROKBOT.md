@@ -62,7 +62,7 @@ manuscripts:
 tools:
   IGF1_Ngenla_calculator: "LIVE and fixed (main, GitHub Pages); nothing to supervise"
   SPL_zscore_calculator: "private preview, version 10 (Cinaz 2011 added: 27 studies, n = 21,342); updates come with data batches"
-  IGF1_calculator_PR4: "open, passes checks, awaiting the PI's merge (completed-hours binning, DST, input bounds)"
+  IGF1_calculator_PR4: "merged 2026-12-02; nothing to supervise"
 papers_requested_from_PI (PMIDs, most useful first): [6618890, 30411390, 38761403, 16382001, 1113226, 17439530, 24621243]   # 21682766 Cinaz received 1 Dec
 competitor: "Negri et al. BJU Int 2026, PMID 42289270, doi 10.1111/bju.70356 (prepubertal only; claims 16-26% decline); its 55-study list still needs to be obtained via the TAU library"
 ```
