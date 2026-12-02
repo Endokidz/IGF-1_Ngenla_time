@@ -26,7 +26,7 @@ Every other branch was merged and then deleted on 2026-12-02. **Do not create ne
 
 ## Meta-analysis paper (P6)
 
-- **Progress:** 0 of 132 tasks done (`spl_manuscripts/P6_SPL_reference_meta_calculator/plan/tasks.csv`).
+- **Progress:** 1 of 132 tasks done (PI-01, roles: resident = A, AI = B, PI = adjudicator) (`spl_manuscripts/P6_SPL_reference_meta_calculator/plan/tasks.csv`).
 - **Plan re-baselined on 2026-12-03:** submission about **7 Apr 2027** at your 15 min/day plus the resident's 1 h per weekday; about 24 Feb 2027 if both double.
 - **Tentative journal:** JAMA Pediatrics, then Lancet Child & Adolescent Health, then Human Reproduction, then J Pediatr. Every impact factor is still to be verified in JCR.
 

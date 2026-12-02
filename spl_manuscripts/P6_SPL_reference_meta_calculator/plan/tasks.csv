@@ -1,5 +1,5 @@
 id,phase,owner,minutes,title,what_to_do,done_when,depends_on,status
-PI-01,0 Team,PI,15,Read the 1-page guide; confirm roles,"Read GUIDE_first_meta_analysis.md. Confirm: resident = Reviewer A, AI = Reviewer B, you = adjudicator.",Roles confirmed in chat,,todo
+PI-01,0 Team,PI,15,Read the 1-page guide; confirm roles,"Read GUIDE_first_meta_analysis.md. Confirm: resident = Reviewer A, AI = Reviewer B, you = adjudicator.",Roles confirmed in chat,,done
 PI-02,0 Team,PI,10,Decide M1 (doubtful-measurement rule),Agent shows a 5-line brief; answer approve/edit.,M1 answered,PI-01,todo
 PI-03,0 Team,PI,10,"Decide M2, M5, M6",Apply M1 to P1? Screen the 753 T19 records? Abstract-only data in primary?,Answered,PI-02,todo
 PI-04,0 Team,PI,10,"Decide M7, M8",Testis volume as primary pubertal covariate? Region reported only with >= 3 studies?,Answered,PI-03,todo
