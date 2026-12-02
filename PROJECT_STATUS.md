@@ -14,7 +14,7 @@ Every other branch was merged and then deleted on 2026-12-02. **Do not create ne
 ## Threads (Claude sessions)
 
 - **SPL: one working thread only.** It is titled "SPL — single working thread (daily bits)". Use it for daily bits, new papers and any SPL question.
-- **IGF-1 calculator:** the thread "Fix broken IGF-1 calculator page" (PR #4).
+- **IGF-1 calculator:** the thread "IGF-1 calculator (PR #4 waiting for merge)".
 - **Grokbot** supervises; see `spl_manuscripts/HANDOVER_GROKBOT.md`.
 
 ## Waiting on the PI (in order)
